@@ -1,2 +1,3 @@
-// Same keymap as the Skeletyl: both keyboards use one file.
+// Keep the Dilemma's original Backspace and Enter thumb positions on SYM.
+#define SYM_RIGHT_INNER_AND_MIDDLE &kp LS(N9) &trans
 #include "skeletyl.keymap"

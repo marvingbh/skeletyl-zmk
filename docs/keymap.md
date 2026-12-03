@@ -3,8 +3,9 @@
 36 keys: 3×5 per half plus 3 thumbs. Source: [`config/skeletyl.keymap`](../config/skeletyl.keymap).
 
 - Small text after a key is what it does when **held** (home-row mods ⌘ ⌥ ⌃ ⇧, or a layer).
-- Home-row mods only fire when combined with a key on the **other** half or a thumb, which avoids misfires while typing.
-- **S** (⌥) is stricter: it becomes ⌥ only when held alone for about 0.3 s before the other key. Any key pressed sooner types **s**.
+- Home-row mods only fire when combined with a key on the **other** half or a thumb, which avoids misfires while typing. Hold one, tap the other key, and the mod applies at once; alone it turns into the mod after 0.22 s. Within 0.1 s of typing another key they always type the letter.
+- Layer keys (thumbs, **Z**, **/**) switch the layer as soon as another key is tapped while they are held; held alone, after 0.2 s.
+- **S** (⌥) is stricter: it becomes ⌥ only when held for about 0.35 s before the other key. Any key pressed sooner types **s**, and a long press with no other key still types **s**.
 - **F** and **J** (⇧) work like the old QMK board: Shift after 0.2 s of hold, even right after fast typing, so **?** (F + /) and capitals after a space come out.
 - `·` = nothing, `▽` = transparent (falls through to the layer below).
 
@@ -65,11 +66,11 @@ Hold **Space** (left middle thumb) or **Delete** (right outer thumb).
 
 ## SYM
 
-Hold **Tab** (left outer thumb) or **Backspace** (right inner thumb). With **Tab** held, the right thumbs type **(** (Backspace thumb) and **)** (Delete thumb). The right side is NUM with Shift: each key gives the symbol printed above that NUM key's number on a normal keyboard (8 → *, 2 → @). The ⌘ slot of NUM holds **:** here (Shift of the key right of L on a normal keyboard); the plain **;** is on the left pinky.
+Hold **Tab** (left outer thumb) or **Backspace** (right inner thumb). The right middle thumb (Enter on BASE) types **(**, and the right outer thumb (Delete on BASE) types **)**. The right side is NUM with Shift: each key gives the symbol printed above that NUM key's number on a normal keyboard (8 → *, 2 → @). The ⌘ slot of NUM holds **:** here (Shift of the key right of L on a normal keyboard); the plain **;** is on the left pinky.
 
 | | | | | | ‖ | | | | | |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | { | & | * | ( | } | ‖ | { | & | * | ( | } |
 | ; | $ | % | ^ | + | ‖ | + | $ | % | ^ | : |
 | ~ | ! | @ | # | \| | ‖ | \| | ! | @ | # | ~ |
-| | | ` | _ | ▽ | ‖ | ▽ | ▽ | · | | |
+| | | ` | _ | ▽ | ‖ | · | ( | ) | | |

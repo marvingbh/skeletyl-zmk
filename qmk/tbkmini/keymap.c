@@ -77,19 +77,26 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     if (IS_HM_SHIFT(keycode)) return 200;
-    return IS_QK_MOD_TAP(keycode) ? 280 : TAPPING_TERM;
+    if (keycode == HM_S) return 350;  // heavy finger on S
+    return IS_QK_MOD_TAP(keycode) ? 220 : TAPPING_TERM;
 }
 
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
     return IS_QK_MOD_TAP(keycode) ? 300 : 200;
 }
 
-// S (Alt) is left out, like ZMK's tap-preferred &hms: a key tapped while S is
-// down types "s" + that key; Alt needs S held alone for the tapping term.
+// Layer-taps and home-row mods are "balanced" like ZMK. S (Alt) is left out,
+// like ZMK's tap-preferred &hms: a key tapped while S is down types "s" + that
+// key; Alt needs S held alone for the tapping term.
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
-    return IS_QK_MOD_TAP(keycode) && keycode != HM_S;
+    return keycode != HM_S;
 }
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
     return IS_QK_MOD_TAP(keycode) && !IS_HM_SHIFT(keycode) ? FLOW_TAP_TERM : 0;
+}
+
+// S held long with no other key still types s (ZMK retro-tap).
+bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
+    return keycode == HM_S;
 }
