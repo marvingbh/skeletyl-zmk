@@ -4,7 +4,8 @@
 
 - Small text after a key is what it does when **held** (home-row mods ⌘ ⌥ ⌃ ⇧, or a layer).
 - Home-row mods only fire when combined with a key on the **other** half or a thumb, which avoids misfires while typing. Hold one, tap the other key, and the mod applies at once; alone it turns into the mod after 0.22 s. Within 0.1 s of typing another key they always type the letter.
-- Layer keys (thumbs, **Z**, **/**) switch the layer as soon as another key is tapped while they are held; held alone, after 0.2 s.
+- Thumb layer keys switch the layer as soon as another key is tapped while they are held; held alone, after 0.2 s.
+- **Z** and **/** (Mouse layer, with the Bluetooth and Boot keys) switch only after 0.2 s of hold, so typing fast never changes or clears a Bluetooth profile.
 - **S** (⌥) is stricter: it becomes ⌥ only when held for about 0.35 s before the other key. Any key pressed sooner types **s**, and a long press with no other key still types **s**.
 - **F** and **J** (⇧) work like the old QMK board: Shift after 0.2 s of hold, even right after fast typing, so **?** (F + /) and capitals after a space come out.
 - `·` = nothing, `▽` = transparent (falls through to the layer below).

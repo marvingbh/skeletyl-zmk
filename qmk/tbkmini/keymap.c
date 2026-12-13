@@ -89,7 +89,8 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 // like ZMK's tap-preferred &hms: a key tapped while S is down types "s" + that
 // key; Alt needs S held alone for the tapping term.
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
-    return keycode != HM_S;
+    // Z and / (Mouse layer: BT keys, Boot) stay tap-preferred: layer only after the term.
+    return keycode != HM_S && keycode != LT(PTR, KC_Z) && keycode != LT(PTR, KC_SLSH);
 }
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
